@@ -119,18 +119,16 @@ $$
 P\left(x_{t-1} \mid x_t, x_0\right) \sim N\left(\frac{\sqrt{a_t}\left(1-\bar{a}_{t-1}\right)}{1-\bar{a}_t} x_t+\frac{\sqrt{\bar{a}_{t-1}}\left(1-a_t\right)}{1-\bar{a}_t} \times \frac{x_t-\sqrt{1-\bar{a}_t} \times \epsilon}{\sqrt{\bar{a}_t}},\left(\sqrt{\frac{\beta_t\left(1-\bar{a}_{t-1}\right)}{1-\bar{a}_t}}\right)^2\right)
 $$
 
-好的，现在我们还差最后的$\epsilon$尚未确定，于是乎，利用魔法（神经网络），我们求得其$\epsilon$，然后在上述分布中采样得到$x_{t-1}$。
+好的，现在我们还差最后的 $\epsilon$ 尚未确定。于是乎，利用神经网络 $\epsilon_\theta(x_t, t)$ 预测出当前步的噪声，化简均值后即可按上述高斯分布采样得到 $x_{t-1}$：
 
-![Untitled](https://prod-files-secure.s3.us-west-2.amazonaws.com/b16269ab-b700-49ae-9c7a-8e2848fb4dc8/32b3fa8d-1961-4d02-bbac-27684d5109b7/Untitled.png)
+$$
+x_{t-1}=\frac{1}{\sqrt{\alpha_t}}\left(x_t-\frac{1-\alpha_t}{\sqrt{1-\bar{\alpha}_t}}\epsilon_\theta(x_t,t)\right)+\sigma_t z, \quad z \sim \mathcal{N}(0, I)
+$$
 
-如此流程，循环往复，最后得到$x_0.$
+如此流程循环往复，从 $t=T$ 一步步迭代到 $t=1$，最终便能得到生成图像 $x_0$。
 
-我们在本节最开始说，从$x_T$（标准正态分布）恢复为$x_0$，为什么$x_T$满足标准正态分布呢？
+我们在本节最开始说，从 $x_T$（标准正态分布）恢复为 $x_0$，那为什么 $x_T$ 满足标准正态分布呢？
 
-观察前向过程，对于大T时刻，$\bar{\alpha}$接近于0：
-
-![Untitled](https://prod-files-secure.s3.us-west-2.amazonaws.com/b16269ab-b700-49ae-9c7a-8e2848fb4dc8/3592387b-43c8-4d44-bc24-f030c9c0bf0e/Untitled.png)
-
-所以，$x_T$约等于$\epsilon$，也就是说$x_T$的图像接近于标准正态分布
+回顾前向过程的闭式解 $x_T = \sqrt{\bar{\alpha}_T}\,x_0 + \sqrt{1-\bar{\alpha}_T}\,\epsilon$，当时间步 $T$ 足够大时，由于每一步 $\alpha_t < 1$，连乘得到的 $\bar{\alpha}_T = \prod_{i=1}^T \alpha_i \to 0$，从而 $x_T \approx \epsilon \sim \mathcal{N}(0, I)$，也就是说最终的 $x_T$ 近似服从标准正态分布。
 
 上面提到，有神经网络来预测出噪音($\epsilon$)，这篇博客讲的很不错，注释清晰：https://juejin.cn/post/7258069406961352764

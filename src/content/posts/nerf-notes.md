@@ -148,22 +148,8 @@ where $L_2$ means the $L_2$ distance calculation, and it only penalize the point
 3. **$L_2$距离计算**：这是一种计算两点之间距离的方法。在这个上下文中，它用于计算变形前后点的距离。
 4. **阈值$\theta$**：这是一个设定的阈值，用于决定何时对点进行惩罚。如果点的$L_2$距离大于这个阈值，它将被纳入损失计算中；如果小于这个阈值，则不会。这样做的目的是为了避免过度正则化，即只对那些变形效果不佳的点施加惩罚。
 
-这是作者的一个结果，但是我运行的结果一般般，甚至感觉不如HumanNeRF
+下面是官方给出的动态渲染效果展示：
 
 ![](/blog/images/NeRF/backflip.gif)
 
-我的复现结果:
-
-mesh:
-
-<div align = "center">
-	<img src="/blog/images/NeRF/monohumanmesh.png"width="400">
-</div>
-
-重建结果：
-
-<div align = "center">
-	<img src="/blog/images/NeRF/monohuman.png"width="400">
-</div>
-
-[MonoHuman GitHub链接](https://github.com/Yzmblog/MonoHuman)
+不过我自己复现时，实际跑出来的 Mesh 和新视角重建效果比较一般，在部分姿态下甚至不如 HumanNeRF 稳定，可能对训练数据和超参也比较敏感。感兴趣的同学可以参考官方开源代码自行尝试：[MonoHuman GitHub 仓库](https://github.com/Yzmblog/MonoHuman)。
